@@ -1,8 +1,30 @@
 {
   "permissions": {
     "allow": [
-      "Bash(gh:*)",
-      "Bash(git:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Bash(git branch:*)",
+      "Bash(git fetch:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git switch:*)",
+      "Bash(git stash:*)",
+      "Bash(git rev-parse:*)",
+      "Bash(git worktree list:*)",
+      "Bash(gh pr view:*)",
+      "Bash(gh pr list:*)",
+      "Bash(gh pr checks:*)",
+      "Bash(gh pr diff:*)",
+      "Bash(gh pr create:*)",
+      "Bash(gh run list:*)",
+      "Bash(gh run view:*)",
+      "Bash(gh issue list:*)",
+      "Bash(gh issue view:*)",
+      "Bash(gh repo view:*)",
+      "Bash(gh workflow list:*)",
+      "Bash(gh workflow view:*)",
       "Bash(docker compose:*)",
       "Bash(docker build:*)",
       "Bash(docker ps:*)",
@@ -13,15 +35,15 @@
       "Bash(dotnet format:*)",
       "Bash(dotnet publish:*)",
       "Bash(dotnet restore:*)",
-      "Bash(kubectl get:*)",
-      "Bash(kubectl logs:*)",
-      "Bash(helm template:*)",
-      "Bash(aws ecr:*)"
+      "Bash(aws ecr describe-images:*)",
+      "Bash(aws ecr describe-repositories:*)",
+      "Bash(aws ecr list-images:*)"
     ],
     "deny": [
       "Bash(rm -rf /:*)",
       "Bash(git push --force:*)",
-      "Bash(aws iam:*)"
+      "Bash(aws iam:*)",
+      "Bash(git push -f:*)"
     ]
   },
   "env": {
@@ -30,11 +52,27 @@
     "DOTNET_NOLOGO": "1"
   },
   "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Bash(git commit *)",
+            "command": "pwsh -NoProfile -File \"$CLAUDE_PROJECT_DIR/.claude/hooks/pre-commit-secret-scan.ps1\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
     "PostToolUse": [
       {
         "matcher": "Edit|Write",
         "hooks": [
-          { "type": "command", "command": "pwsh -NoProfile -File .claude/hooks/format-dotnet.ps1" }
+          {
+            "type": "command",
+            "command": "pwsh -NoProfile -File \"$CLAUDE_PROJECT_DIR/.claude/hooks/format-dotnet.ps1\""
+          }
         ]
       }
     ]
