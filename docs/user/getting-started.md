@@ -1,7 +1,7 @@
 # Getting started with {{PROJECT_NAME}}
 
 ## Prerequisites
-- Docker Desktop, or .NET 10 SDK.
+- Docker (Engine or Desktop), or .NET 10 SDK.
 
 ## Run locally (Docker)
 
